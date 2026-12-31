@@ -21,15 +21,15 @@ export function VeracityMatrix() {
               <div className="flex items-start gap-3">
                 <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${group.accent}`} aria-hidden="true" />
                 <div>
-                  <h3 className="font-display text-base font-bold text-plum-900">
+                  <h3 className="font-display text-lg font-semibold text-plum-900">
                     {group.title}
                   </h3>
-                  <p className="mt-1 text-xs text-ink-subtle">
+                  <p className="mt-1 text-sm text-ink-subtle">
                     {group.subtitle}
                   </p>
                 </div>
               </div>
-              <ul className="mt-5 space-y-2 border-t border-line pt-4 text-sm text-ink-muted">
+              <ul className="mt-5 space-y-2 border-t border-line pt-4 text-base text-ink-muted">
                 {group.items.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <span
@@ -45,7 +45,7 @@ export function VeracityMatrix() {
         })}
       </div>
 
-      <p className="text-xs leading-relaxed text-ink-subtle">
+      <p className="text-base leading-relaxed text-ink-muted">
         Compromisso de veracidade comercial: não prometemos vendas garantidas,
         quantidade fixa de leads, viralização nem retorno financeiro certo. Os
         resultados dependem também de preço, estoque, região, mídia e atendimento

@@ -8,13 +8,17 @@ export type AnalyticsEventName =
   | 'view_lab'
   | 'view_about'
   | 'view_contact'
+  | 'view_segment'
   | 'click_primary_cta'
+  | 'click_assessment'
   | 'click_whatsapp'
+  | 'whatsapp_click'
   | 'read_article'
   | 'article_scroll_75'
   | 'lab_tool_complete'
   | 'form_start'
-  | 'form_submit';
+  | 'form_submit'
+  | 'generate_lead';
 
 export interface AttributionData {
   utm_source: string;
@@ -123,4 +127,32 @@ export function trackEvent(
   if (typeof window.gtag === 'function') {
     window.gtag('event', eventName, eventPayload);
   }
+}
+
+export function trackAssessmentClick(
+  source: string,
+  payload: Record<string, string | number | boolean> = {},
+): void {
+  trackEvent('click_primary_cta', { source, ...payload });
+  trackEvent('click_assessment', { source, ...payload });
+}
+
+/**
+ * Instrumentação local via dataLayer/gtag.
+ * Não envia nome, empresa, contato, site ou Instagram.
+ *
+ * view_segment: visita às páginas /imobiliarias e /ecommerce.
+ * click_assessment: clique em CTAs de avaliação.
+ * form_start: primeira interação com o formulário.
+ * form_submit: resumo preparado no navegador; o envio ainda não ocorreu.
+ * generate_lead: visitante iniciou o encaminhamento do resumo por WhatsApp ou e-mail.
+ * whatsapp_click: abertura de conversa no WhatsApp, inclusive o botão flutuante.
+ * generate_lead não dispara só porque o WhatsApp foi aberto.
+ */
+export function trackWhatsAppClick(
+  source: string,
+  payload: Record<string, string | number | boolean> = {},
+): void {
+  trackEvent('click_whatsapp', { source, ...payload });
+  trackEvent('whatsapp_click', { source, ...payload });
 }

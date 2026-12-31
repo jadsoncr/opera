@@ -22,6 +22,9 @@ export interface RadarArticle {
   };
   takeaway: string;
   relatedIds: string[];
+  author: 'Radar OPERADigi';
+  illustrative: true;
+  sourcesNote: string;
 }
 
 export const RADAR_CATEGORIES: ('Todos' | RadarCategory)[] = [
@@ -37,12 +40,12 @@ export const RADAR_ARTICLES: RadarArticle[] = [
     id: 'campanhas-utilidade-real',
     category: 'Ideias e campanhas',
     segment: 'Ambos',
-    title: 'Campanhas que marcaram o mercado: por que utilidade vence propaganda gritada',
-    subtitle: 'O que referências criativas premiadas ensinam sobre atenção, confiança e experiência prática.',
+    title: 'Como transformar conteúdo útil em campanhas mais relevantes',
+    subtitle: 'Por que uma peça que ajuda a decidir sustenta melhor a atenção do que um anúncio genérico.',
     readMinutes: 5,
     coverMotif: 'waves',
     whatHappened: [
-      'Nos últimos ciclos de premiações internacionais de criatividade e mídia social, campanhas que resolvem uma dúvida concreta do consumidor ou participam de conversas reais vêm superando anúncios focados apenas em slogans.',
+      'Campanhas que resolvem uma dúvida concreta do consumidor ou participam de conversas reais costumam sustentar mais atenção do que anúncios focados apenas em slogans.',
       'A lógica mudou: o público silencia rapidamente mensagens que parecem panfletos, mas salva e compartilha conteúdos que organizam uma decisão difícil.',
     ],
     whyItMatters: [
@@ -57,6 +60,10 @@ export const RADAR_ARTICLES: RadarArticle[] = [
     },
     takeaway: 'Antes de aprovar um post, pergunte: alguém salvaria isso para decidir melhor depois?',
     relatedIds: ['conteudo-desperta-interesse', 'comentarios-como-pesquisa'],
+    author: 'Radar OPERADigi',
+    illustrative: true,
+    sourcesNote:
+      'Observação editorial da OPERADigi. Não cita pesquisa proprietária nem resultado de cliente.',
   },
   {
     id: 'conteudo-desperta-interesse',
@@ -82,6 +89,10 @@ export const RADAR_ARTICLES: RadarArticle[] = [
     },
     takeaway: 'Especificidade gera identificação. Identificação gera clique qualificado.',
     relatedIds: ['campanhas-utilidade-real', 'rotina-sem-improviso'],
+    author: 'Radar OPERADigi',
+    illustrative: true,
+    sourcesNote:
+      'Observação editorial da OPERADigi. Não cita pesquisa proprietária nem resultado de cliente.',
   },
   {
     id: 'comentarios-como-pesquisa',
@@ -107,6 +118,10 @@ export const RADAR_ARTICLES: RadarArticle[] = [
     },
     takeaway: 'Cada dúvida repetida no atendimento é uma pauta de alta intenção esperando para ser publicada.',
     relatedIds: ['numeros-revelam-negocio', 'campanhas-utilidade-real'],
+    author: 'Radar OPERADigi',
+    illustrative: true,
+    sourcesNote:
+      'Observação editorial da OPERADigi. Não cita pesquisa proprietária nem resultado de cliente.',
   },
   {
     id: 'numeros-revelam-negocio',
@@ -132,6 +147,10 @@ export const RADAR_ARTICLES: RadarArticle[] = [
     },
     takeaway: 'Curtida mede reação rápida; clique rastreado e ticket médio orientam decisão de negócio.',
     relatedIds: ['comentarios-como-pesquisa', 'links-que-explicam-origem'],
+    author: 'Radar OPERADigi',
+    illustrative: true,
+    sourcesNote:
+      'Observação editorial da OPERADigi. Não cita pesquisa proprietária nem resultado de cliente.',
   },
   {
     id: 'rotina-sem-improviso',
@@ -157,6 +176,10 @@ export const RADAR_ARTICLES: RadarArticle[] = [
     },
     takeaway: 'Consistência sustentável vence maratonas criativas que param na segunda semana.',
     relatedIds: ['conteudo-desperta-interesse', 'links-que-explicam-origem'],
+    author: 'Radar OPERADigi',
+    illustrative: true,
+    sourcesNote:
+      'Observação editorial da OPERADigi. Não cita pesquisa proprietária nem resultado de cliente.',
   },
   {
     id: 'links-que-explicam-origem',
@@ -182,6 +205,10 @@ export const RADAR_ARTICLES: RadarArticle[] = [
     },
     takeaway: 'Se você não identifica de onde veio o clique, toda decisão de conteúdo volta a ser tentativa e erro.',
     relatedIds: ['numeros-revelam-negocio', 'rotina-sem-improviso'],
+    author: 'Radar OPERADigi',
+    illustrative: true,
+    sourcesNote:
+      'Observação editorial da OPERADigi. Não cita pesquisa proprietária nem resultado de cliente.',
   },
 ];
 

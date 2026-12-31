@@ -3,7 +3,7 @@ import { BENCHMARK_SOURCES, BENCHMARK_STEPS } from '../data/siteData';
 export function BenchmarkSection() {
   return (
     <section className="border-b border-line bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="site-container">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
             <p className="text-sm font-medium text-violet-600">

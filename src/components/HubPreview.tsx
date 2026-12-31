@@ -19,7 +19,7 @@ export function HubPreview() {
     <div className="overflow-hidden rounded-2xl border border-line bg-white">
       <div className="grid lg:grid-cols-12">
         <div className="border-b border-line bg-canvas-soft p-4 sm:p-6 lg:col-span-4 lg:border-b-0 lg:border-r">
-          <p className="mb-3 text-xs font-semibold text-ink-subtle">
+          <p className="mb-3 text-sm font-semibold text-ink-subtle">
             Painéis da infraestrutura interna
           </p>
           <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1" role="tablist" aria-label="Telas do Cantinhos Hub">
@@ -48,7 +48,7 @@ export function HubPreview() {
                     <span className="block truncate text-sm font-semibold">
                       {screen.title}
                     </span>
-                    <span className="mt-0.5 block text-xs text-ink-subtle">
+                    <span className="mt-0.5 block text-sm text-ink-subtle">
                       {screen.benefit}
                     </span>
                   </span>
@@ -56,7 +56,7 @@ export function HubPreview() {
               );
             })}
           </div>
-          <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-ink-subtle">
+          <p className="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-ink-subtle">
             Não vendemos o Cantinhos Hub como SaaS. É a base interna usada pela
             OPERADigi para executar com organização e clareza.
           </p>
@@ -73,7 +73,7 @@ export function HubPreview() {
                   {activeScreen.benefit}
                 </p>
               </div>
-              <span className="text-xs text-ink-subtle">
+              <span className="text-sm text-ink-subtle">
                 Cantinhos Hub · Visão demonstrativa
               </span>
             </div>
@@ -92,7 +92,7 @@ export function HubPreview() {
             </div>
           </div>
 
-          <p className="mt-6 border-t border-line/70 pt-3 text-xs text-ink-subtle">
+          <p className="mt-6 border-t border-line/70 pt-3 text-sm text-ink-subtle">
             {activeScreen.note}
           </p>
         </div>
@@ -112,7 +112,7 @@ function CatalogoPanel() {
   return (
     <div className="overflow-x-auto rounded-xl border border-line bg-canvas-soft/60">
       <table className="w-full min-w-[520px] text-left text-sm">
-        <thead className="border-b border-line text-xs font-medium text-ink-subtle">
+        <thead className="border-b border-line text-sm font-medium text-ink-subtle">
           <tr>
             <th className="px-4 py-3">Item / Oferta</th>
             <th className="px-4 py-3">Categoria</th>
@@ -125,8 +125,8 @@ function CatalogoPanel() {
             <tr key={r.item} className="hover:bg-white/70">
               <td className="px-4 py-3 font-medium">{r.item}</td>
               <td className="px-4 py-3 text-ink-muted">{r.cat}</td>
-              <td className="px-4 py-3 text-xs text-ink-muted">{r.canal}</td>
-              <td className="px-4 py-3 text-right text-xs font-semibold text-violet-600">
+              <td className="px-4 py-3 text-sm text-ink-muted">{r.canal}</td>
+              <td className="px-4 py-3 text-right text-sm font-semibold text-violet-600">
                 {r.estado}
               </td>
             </tr>
@@ -153,7 +153,7 @@ function EstudioPanel() {
           className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle">
+            <div className="flex flex-wrap items-center gap-2 text-sm text-ink-subtle">
               <span className="font-mono tabular-nums">{item.dia}</span>
               <span aria-hidden="true">·</span>
               <span>{item.formato}</span>
@@ -162,7 +162,7 @@ function EstudioPanel() {
               {item.titulo}
             </p>
           </div>
-          <span className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-violet-600">
+          <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-violet-600">
             {item.etapa === 'Aprovado' && <Check className="h-3.5 w-3.5" />}
             {item.etapa}
           </span>
@@ -183,7 +183,7 @@ function EngajamentoPanel() {
   return (
     <div className="overflow-x-auto rounded-xl border border-line bg-canvas-soft/60">
       <table className="w-full min-w-[500px] text-left text-sm">
-        <thead className="border-b border-line text-xs font-medium text-ink-subtle">
+        <thead className="border-b border-line text-sm font-medium text-ink-subtle">
           <tr>
             <th className="px-4 py-3">Link comercial</th>
             <th className="px-4 py-3">Destino configurado</th>
@@ -194,14 +194,14 @@ function EngajamentoPanel() {
         <tbody className="divide-y divide-line/80">
           {links.map((l) => (
             <tr key={l.slug} className="hover:bg-white/70">
-              <td className="px-4 py-3 font-mono text-xs font-medium text-violet-600">
+              <td className="px-4 py-3 font-mono text-sm font-medium text-violet-600">
                 {l.slug}
               </td>
               <td className="px-4 py-3 text-ink-muted">{l.destino}</td>
-              <td className="px-4 py-3 text-right font-mono text-xs font-semibold text-plum-900 tabular-nums">
+              <td className="px-4 py-3 text-right font-mono text-sm font-semibold text-plum-900 tabular-nums">
                 {l.cliques}
               </td>
-              <td className="px-4 py-3 text-right font-mono text-xs text-ink-muted tabular-nums">
+              <td className="px-4 py-3 text-right font-mono text-sm text-ink-muted tabular-nums">
                 {l.direct}
               </td>
             </tr>
@@ -223,25 +223,25 @@ function FinanceiroPanel() {
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-line bg-canvas-soft/60 p-4">
-          <p className="text-xs text-ink-subtle">Vendas registradas</p>
+          <p className="text-sm text-ink-subtle">Vendas registradas</p>
           <p className="mt-1 font-mono text-xl font-semibold text-plum-900 tabular-nums">
             R$ 5.370,00
           </p>
-          <p className="mt-1 text-xs text-ink-subtle">Exemplo de período</p>
+          <p className="mt-1 text-sm text-ink-subtle">Exemplo de período</p>
         </div>
         <div className="rounded-xl border border-line bg-canvas-soft/60 p-4">
-          <p className="text-xs text-ink-subtle">Comissões disponíveis</p>
+          <p className="text-sm text-ink-subtle">Comissões disponíveis</p>
           <p className="mt-1 font-mono text-xl font-semibold text-plum-900 tabular-nums">
             R$ 642,50
           </p>
-          <p className="mt-1 text-xs text-ink-subtle">Quando integrável</p>
+          <p className="mt-1 text-sm text-ink-subtle">Quando integrável</p>
         </div>
         <div className="rounded-xl border border-line bg-canvas-soft/60 p-4">
-          <p className="text-xs text-ink-subtle">Itens com retorno</p>
+          <p className="text-sm text-ink-subtle">Itens com retorno</p>
           <p className="mt-1 font-mono text-xl font-semibold text-violet-600 tabular-nums">
             45
           </p>
-          <p className="mt-1 text-xs text-ink-subtle">Rastreados por origem</p>
+          <p className="mt-1 text-sm text-ink-subtle">Rastreados por origem</p>
         </div>
       </div>
 
@@ -250,9 +250,9 @@ function FinanceiroPanel() {
           <div key={entry.origem} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
             <div>
               <p className="font-medium text-plum-900">{entry.origem}</p>
-              <p className="text-xs text-ink-subtle">{entry.pedidos}</p>
+              <p className="text-sm text-ink-subtle">{entry.pedidos}</p>
             </div>
-            <span className="font-mono text-xs font-semibold text-plum-900 tabular-nums">
+            <span className="font-mono text-sm font-semibold text-plum-900 tabular-nums">
               {entry.valor}
             </span>
           </div>
@@ -276,7 +276,7 @@ function GraficosPanel() {
         <p className="text-sm font-semibold text-plum-900">
           Comparativo de cliques por formato (dados ilustrativos)
         </p>
-        <div className="flex items-center gap-4 text-xs text-ink-muted">
+        <div className="flex items-center gap-4 text-sm text-ink-muted">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm bg-violet-600" aria-hidden="true" />
             Reels
@@ -348,25 +348,25 @@ function VisaoGeralPanel() {
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-line bg-canvas-soft/60 p-4">
-          <p className="text-xs text-ink-subtle">Publicações no ciclo</p>
+          <p className="text-sm text-ink-subtle">Publicações no ciclo</p>
           <p className="mt-1 font-mono text-2xl font-semibold text-plum-900 tabular-nums">
             16
           </p>
-          <p className="mt-1 text-xs text-ink-subtle">Grade planejada e executada</p>
+          <p className="mt-1 text-sm text-ink-subtle">Grade planejada e executada</p>
         </div>
         <div className="rounded-xl border border-line bg-canvas-soft/60 p-4">
-          <p className="text-xs text-ink-subtle">Links comerciais ativos</p>
+          <p className="text-sm text-ink-subtle">Links comerciais ativos</p>
           <p className="mt-1 font-mono text-2xl font-semibold text-plum-900 tabular-nums">
             12
           </p>
-          <p className="mt-1 text-xs text-ink-subtle">Direcionando para contato</p>
+          <p className="mt-1 text-sm text-ink-subtle">Direcionando para contato</p>
         </div>
         <div className="rounded-xl border border-line bg-canvas-soft/60 p-4">
-          <p className="text-xs text-ink-subtle">Cliques consolidados</p>
+          <p className="text-sm text-ink-subtle">Cliques consolidados</p>
           <p className="mt-1 font-mono text-2xl font-semibold text-violet-600 tabular-nums">
             963
           </p>
-          <p className="mt-1 text-xs text-ink-subtle">Amostra demonstrativa</p>
+          <p className="mt-1 text-sm text-ink-subtle">Amostra demonstrativa</p>
         </div>
       </div>
 

@@ -1,5 +1,7 @@
 export const WHATSAPP_NUMBER = '5521988551085';
 export const WHATSAPP_DISPLAY = '(21) 98855-1085';
+export const SITE_ORIGIN = 'https://operadigi.com.br';
+export const CONTACT_EMAIL = 'contato@operadigi.com.br';
 
 export type PageRoute =
   | 'home'
@@ -25,32 +27,32 @@ export interface RouteSeoMeta {
 export const ROUTE_SEO: Record<PageRoute, RouteSeoMeta> = {
   home: {
     path: '/',
-    title: 'OPERADigi | Marketing orientado pela experiência do cliente e por dados',
+    title: 'Operações de Marketing Digital | OPERADigi',
     description:
-      'Assumimos a operação de marketing digital da sua empresa conectando comunicação, relacionamento e dados para fortalecer reputação, experiência e valor do cliente.',
-    focusKeyword: 'Marketing digital terceirizado',
+      'Você cuida do negócio. Nós organizamos e executamos sua operação de marketing digital. Sua operação de marketing, gerenciada com inteligência.',
+    focusKeyword: 'Operações de marketing digital',
     breadcrumbName: 'Início',
   },
   'como-trabalhamos': {
     path: '/como-trabalhamos',
-    title: 'Como Trabalhamos | Ciclo Escutar, Planejar, Executar e Evoluir | OPERADigi',
+    title: 'Como Funciona Nossa Operação de Marketing | OPERADigi',
     description:
-      'Conheça nossa metodologia contínua, as quatro competências de execução, os indicadores acompanhados e nossa infraestrutura interna de apoio.',
+      'Conheça o ciclo Escutamos, Planejamos, Executamos e Evoluímos, as entregas da operação e as responsabilidades de cada lado.',
     focusKeyword: 'Metodologia de operação de marketing digital',
     breadcrumbName: 'Como trabalhamos',
   },
   solucoes: {
     path: '/solucoes',
-    title: 'Soluções e Operações Digitais Terceirizadas | OPERADigi',
+    title: 'Soluções de Operação de Marketing | OPERADigi',
     description:
-      'Conheça as soluções especializadas da OPERADigi para imobiliárias e e-commerce, pacotes personalizados, modelo comercial e infraestrutura interna.',
+      'Sua empresa precisa de marketing organizado, executado e acompanhado. Conheça as frentes, os canais e os pacotes para imobiliárias e e-commerce.',
     focusKeyword: 'Operação de marketing digital terceirizada',
     breadcrumbName: 'Soluções',
     serviceType: 'Operações Digitais Terceirizadas',
   },
   radar: {
     path: '/radar',
-    title: 'Radar OPERADigi | Ideias, Estratégia e Marketing na Prática',
+    title: 'Radar OPERADigi | Marketing, Experiência e Dados',
     description:
       'Revista digital da OPERADigi com análises de campanhas, comportamento do consumidor, copywriting, dados e trilhas práticas para empresários.',
     focusKeyword: 'Análises e conteúdo de marketing digital',
@@ -68,7 +70,7 @@ export const ROUTE_SEO: Record<PageRoute, RouteSeoMeta> = {
     path: '/imobiliarias',
     title: 'Marketing Digital para Imobiliárias | OPERADigi',
     description:
-      'Terceirize o marketing digital da sua imobiliária. Planejamento, divulgação de imóveis, criativos, copywriting, automação e acompanhamento de resultados.',
+      'Organize a divulgação da carteira, o conteúdo, os caminhos de contato e o acompanhamento da operação de marketing da sua imobiliária.',
     focusKeyword: 'Marketing digital para imobiliárias',
     breadcrumbName: 'Imobiliárias',
     serviceType: 'Marketing Digital para Imobiliárias',
@@ -77,7 +79,7 @@ export const ROUTE_SEO: Record<PageRoute, RouteSeoMeta> = {
     path: '/ecommerce',
     title: 'Marketing Digital para E-commerce | OPERADigi',
     description:
-      'Terceirize a divulgação dos seus produtos, campanhas e conteúdos. A OPERADigi organiza a operação de marketing e acompanha seus indicadores.',
+      'Organize catálogo, ofertas, conteúdo, distribuição e acompanhamento da operação de marketing da sua loja virtual ou operação de afiliados.',
     focusKeyword: 'Marketing digital para e-commerce',
     breadcrumbName: 'E-commerce',
     serviceType: 'Marketing Digital para E-commerce',
@@ -93,9 +95,9 @@ export const ROUTE_SEO: Record<PageRoute, RouteSeoMeta> = {
   },
   sobre: {
     path: '/sobre',
-    title: 'Conheça a OPERADigi | Consultoria e Operações Digitais',
+    title: 'Sobre a OPERADigi | Operações de Marketing Digital',
     description:
-      'A OPERADigi é especializada em assumir operações de marketing digital com processos, equipe, transparência e foco em resultados verificáveis.',
+      'A OPERADigi é especializada em assumir operações de marketing digital com processos, responsabilidade, transparência e acompanhamento.',
     focusKeyword: 'Marketing digital terceirizado',
     breadcrumbName: 'Sobre',
   },
@@ -121,42 +123,42 @@ export const PAIN_POINTS: PainPoint[] = [
     id: 'tempo',
     title: 'Falta de tempo',
     description:
-      'Você sabe que precisa divulgar, produzir conteúdo e manter suas redes sociais ativas, mas a rotina da empresa acaba ocupando todo o seu tempo.',
+      '“Não tenho tempo para cuidar do marketing.” A rotina da empresa ocupa o dia e a divulgação fica para depois.',
     iconKey: 'clock',
   },
   {
     id: 'consistencia',
     title: 'Marketing sem consistência',
     description:
-      'As publicações acontecem sem planejamento. Algumas semanas sua empresa aparece, em outras, fica parada.',
+      '“Cada semana fazemos uma coisa diferente.” A empresa aparece em algumas semanas e some em outras.',
     iconKey: 'calendar',
   },
   {
     id: 'producao',
     title: 'Dificuldade para produzir conteúdo',
     description:
-      'Faltam ideias, artes, carrosséis, vídeos, roteiros e textos que realmente conversem com seus clientes.',
+      '“Preciso produzir conteúdo, mas não consigo manter a frequência.” Faltam artes, textos, roteiros e uma pauta contínua.',
     iconKey: 'layers',
   },
   {
     id: 'interacoes',
-    title: 'Interações sem continuidade',
+    title: 'Canais desorganizados',
     description:
-      'As pessoas perguntam, comentam e demonstram interesse, mas nem sempre recebem o direcionamento adequado para continuar o atendimento ou realizar uma compra.',
+      '“Estamos em várias redes, mas tudo fica desorganizado.” A presença existe, mas a rotina não acompanha.',
     iconKey: 'message',
   },
   {
     id: 'rastreamento',
-    title: 'Divulgação sem rastreamento',
+    title: 'Contatos sem origem clara',
     description:
-      'Você publica, compartilha ofertas e divulga produtos, mas não sabe exatamente quais conteúdos geram acessos.',
+      '“Recebemos contatos, mas não sabemos de onde vêm.” A divulgação acontece sem um caminho acompanhável.',
     iconKey: 'link',
   },
   {
     id: 'resultados',
     title: 'Falta de clareza sobre os resultados',
     description:
-      'Você recebe números e relatórios, mas ainda não consegue identificar o que funciona e o que precisa ser melhorado.',
+      '“Não sei se o marketing está funcionando.” Os números chegam, mas a leitura do que precisa mudar ainda é difícil.',
     iconKey: 'chart',
   },
 ];
@@ -175,28 +177,25 @@ export const SOLUTION_HIGHLIGHTS: string[] = [
 
 export const BUYER_PAINS_THREE = [
   {
-    id: 'relacionamento',
-    label: 'Relacionamento e continuidade',
-    quote:
-      '“Tenho pessoas interessadas, mas não consigo manter um relacionamento consistente.”',
+    id: 'continuidade',
+    title: 'Falta de continuidade',
+    label: 'Falta de continuidade',
     detail:
-      'As interações chegam sem fluxo organizado e a comunicação não acompanha o tempo de decisão do cliente.',
+      'O marketing acontece, mas depende de iniciativas isoladas e não mantém uma rotina consistente.',
   },
   {
-    id: 'reputacao',
-    label: 'Comunicação e reputação',
-    quote:
-      '“Minha comunicação não transmite tudo o que oferecemos — e não aproveitamos comentários e avaliações.”',
+    id: 'direcao',
+    title: 'Falta de direção',
+    label: 'Falta de direção',
     detail:
-      'Dúvidas repetidas e sinais da experiência real dos consumidores ficam perdidos no atendimento do dia a dia.',
+      'Existem publicações e campanhas, mas nem sempre há clareza sobre prioridades, público e mensagem.',
   },
   {
-    id: 'valor',
-    label: 'Experiência e valor do cliente',
-    quote:
-      '“Meus clientes compram, mas não sei se o marketing melhora a experiência ou aumenta o valor de cada cliente.”',
+    id: 'acompanhamento',
+    title: 'Falta de acompanhamento',
+    label: 'Falta de acompanhamento',
     detail:
-      'Falta conectar o que é publicado à recorrência, ao ticket médio e à qualidade real da jornada.',
+      'A empresa investe tempo e recursos, mas encontra dificuldade para interpretar os resultados e decidir o que fazer a seguir.',
   },
 ];
 
@@ -205,74 +204,110 @@ export const METHODOLOGY_CYCLE = [
     step: '01',
     title: 'Escutamos',
     description:
-      'Comentários, avaliações, dúvidas, reclamações e comportamento real dos consumidores.',
+      'Diagnóstico do negócio, mercado, concorrência, consumidor, comunicação, canais e informações disponíveis.',
     colorHex: '#211735',
   },
   {
     step: '02',
     title: 'Planejamos',
     description:
-      'Estratégia, personas, conteúdo e comunicação comercial alinhados às prioridades do negócio.',
+      'Prioridades, objetivos, públicos, posicionamento, mensagens, campanhas, canais e calendário.',
     colorHex: '#8B5CF6',
   },
   {
     step: '03',
     title: 'Executamos',
     description:
-      'Publicações, campanhas, relacionamento e encaminhamentos organizados com cadência semanal.',
+      'Criação, produção, organização, publicação, distribuição e atividades recorrentes previstas no contrato.',
     colorHex: '#F1BE3B',
   },
   {
     step: '04',
     title: 'Evoluímos',
     description:
-      'Reputação, experiência, indicadores e valor por cliente guiando o próximo ciclo.',
+      'Mensuração, interpretação dos dados, identificação de oportunidades e recomendações para o próximo ciclo.',
     colorHex: '#211735',
+  },
+];
+
+export const CYCLE_DETAILS = [
+  {
+    step: '01',
+    title: 'Escutamos',
+    does:
+      'Diagnosticamos o negócio, o mercado, o consumidor, a comunicação atual e os canais, usando materiais da empresa, dúvidas, objeções e registros já existentes.',
+    orients:
+      'Definimos o que precisa ser compreendido antes de produzir e quais lacunas ainda impedem um plano claro.',
+  },
+  {
+    step: '02',
+    title: 'Planejamos',
+    does:
+      'Organizamos prioridades, públicos, mensagens, canais e calendário a partir do diagnóstico, dos diferenciais reais e do que a empresa pode comunicar.',
+    orients:
+      'Escolhemos o que entra primeiro, para quem falar e qual mensagem sustenta a execução do ciclo.',
+  },
+  {
+    step: '03',
+    title: 'Executamos',
+    does:
+      'Produzimos, organizamos, publicamos e distribuímos as atividades previstas, com o plano aprovado, materiais e destinos de contato combinados.',
+    orients:
+      'Confirmamos o que entra neste ciclo e mantemos a rotina de marketing com execução acompanhada.',
+  },
+  {
+    step: '04',
+    title: 'Evoluímos',
+    does:
+      'Lemos os indicadores contratados, cliques, origem dos contatos e, quando existirem, registros comerciais confiáveis.',
+    orients:
+      'Definimos o que manter, o que ajustar e o que observar no ciclo seguinte, sem confundir volume com resultado comercial.',
   },
 ];
 
 export const OUTCOME_DIMENSIONS = [
   {
     title: 'Experiência',
-    summary: 'Satisfação, respostas e qualidade das interações.',
-    metrics: 'CSAT · NPS · Tempo de resposta',
+    summary: 'Entender necessidades, dúvidas e qualidade das interações.',
+    metrics: 'CSAT · NPS · Tempo de resposta, quando houver registro válido',
   },
   {
     title: 'Reputação',
-    summary: 'Avaliações, percepção e confiança construída.',
-    metrics: 'Nota média · Avaliações · Taxa de resposta',
+    summary: 'Acompanhar percepção, avaliações, respostas e confiança construída.',
+    metrics: 'Nota média · Avaliações · Taxa de resposta, conforme as fontes',
   },
   {
     title: 'Valor do cliente',
-    summary: 'Ticket médio, recorrência e receita por cliente.',
-    metrics: 'Ticket médio · Recompra · LTV estimado',
+    summary:
+      'Analisar ticket médio, recorrência e receita por cliente quando os dados disponíveis permitirem.',
+    metrics: 'Ticket médio · Recompra · LTV, somente com histórico e identificadores',
   },
 ];
 
 export const MEASUREMENT_FRAMEWORK = [
   {
     dimension: 'Experiência',
-    indicators: 'CSAT, NPS, tempo de resposta e satisfação',
+    indicators: 'CSAT, NPS e tempo de resposta, quando houver pesquisa ou registro válido.',
   },
   {
     dimension: 'Reputação',
-    indicators: 'Nota média, avaliações, volume e taxa de respostas',
+    indicators: 'Avaliações, nota média, volume e taxa de respostas, conforme as fontes disponíveis.',
   },
   {
     dimension: 'Marketing',
-    indicators: 'Alcance, engajamento, cliques e CTR',
+    indicators: 'Alcance, engajamento, cliques e CTR.',
   },
   {
     dimension: 'Aquisição',
-    indicators: 'Leads, origem e conversão (ex.: contato → visita → proposta)',
+    indicators: 'Leads, origem e conversões, quando houver rastreamento adequado.',
   },
   {
     dimension: 'Relacionamento',
-    indicators: 'Frequência, recompra e retenção',
+    indicators: 'Frequência, recorrência e retenção, conforme histórico de clientes.',
   },
   {
     dimension: 'Valor',
-    indicators: 'Ticket médio por pedido, receita por cliente e LTV',
+    indicators: 'Ticket médio, receita por cliente e LTV quando houver identificadores e histórico suficientes.',
   },
 ];
 
@@ -291,94 +326,99 @@ export const SERVICE_AREAS: ServiceArea[] = [
   {
     index: '01',
     id: 'inteligencia',
-    title: 'Inteligência e estratégia comercial',
-    shortTitle: 'Inteligência & Estratégia',
-    summary: 'Antes de produzir conteúdos, precisamos entender o negócio.',
+    title: 'Inteligência e planejamento',
+    shortTitle: 'Inteligência e planejamento',
+    summary: 'Diagnóstico, mercado, consumidor, posicionamento e prioridades.',
     items: [
       'Diagnóstico digital e comercial',
       'Pesquisa de mercado',
       'Análise de concorrentes',
-      'Construção de personas',
-      'Identificação das necessidades do público',
-      'Estudo de jornada de compra',
-      'Inteligência de produtos e ofertas',
-      'Posicionamento comercial',
-      'Benchmarking',
+      'Público e personas',
+      'Necessidades, dúvidas e objeções',
+      'Posicionamento',
+      'Organização de prioridades',
+      'Planejamento de campanhas',
+      'Calendário editorial',
     ],
-    deliverables: 'Diagnóstico, personas, pesquisa, posicionamento e plano de ação.',
+    deliverables: 'Diagnóstico, direcionamento, prioridades e plano de execução.',
     accentHex: '#211735',
   },
   {
     index: '02',
     id: 'criacao',
-    title: 'Planejamento, marketing e criação',
-    shortTitle: 'Planejamento & Criação',
-    summary: 'Transformamos a estratégia em comunicação comercial.',
+    title: 'Criação e produção',
+    shortTitle: 'Criação e produção',
+    summary: 'Conteúdo, comunicação, criativos, textos e campanhas.',
     items: [
-      'Planejamento semanal de postagens',
-      'Calendário editorial',
-      'Criação de artes e carrosséis',
-      'Stories e criativos promocionais',
-      'Roteiros de Reels',
-      'Produção e edição de vídeos, conforme escopo',
-      'Copywriting e textos de vendas',
-      'Otimização de anúncios',
+      'Artes e carrosséis',
+      'Stories',
+      'Legendas e copy',
+      'Textos comerciais',
+      'Criativos promocionais',
+      'Roteiros para Reels',
+      'Produção e edição audiovisual conforme escopo',
       'Descrições de produtos e serviços',
+      'Materiais para campanhas',
     ],
-    deliverables: 'Calendários, artes, criativos, roteiros, legendas, textos e campanhas.',
+    deliverables: 'Materiais produzidos e organizados para aprovação e publicação.',
     accentHex: '#8B5CF6',
   },
   {
     index: '03',
     id: 'distribuicao',
-    title: 'Publicação, distribuição e conversão',
-    shortTitle: 'Distribuição & Conversão',
-    summary: 'Organizamos o caminho entre o conteúdo e a oportunidade comercial.',
+    title: 'Distribuição e relacionamento',
+    shortTitle: 'Distribuição e relacionamento',
+    summary: 'Organização da distribuição, canais, publicação e encaminhamento.',
     items: [
-      'Gestão de publicações',
-      'Agendamento, quando disponível',
+      'Organização de publicações',
+      'Agendamento quando homologado',
       'Distribuição multicanal',
-      'Organização de campanhas',
-      'Criação de links comerciais e rastreáveis',
-      'Direcionamento para WhatsApp',
-      'Encaminhamento para páginas de venda',
-      'Automação de comentários e Direct (conforme homologação)',
+      'Links comerciais e rastreáveis',
+      'Encaminhamento para WhatsApp, site e loja',
       'Fluxos de interação',
+      'Automação de comentários e mensagens quando homologada',
     ],
-    deliverables: 'Publicações, links, campanhas, fluxos de interação e registros de execução.',
+    deliverables: 'Rotina de distribuição organizada e caminhos de contato acompanháveis.',
     accentHex: '#F1BE3B',
   },
   {
     index: '04',
     id: 'analise',
-    title: 'Dados, benchmarking e otimização',
-    shortTitle: 'Dados & Benchmarking',
-    summary: 'Não basta publicar. Precisamos entender o que aconteceu.',
+    title: 'Dados e evolução',
+    shortTitle: 'Dados e evolução',
+    summary: 'Indicadores, análise e recomendações.',
     items: [
-      'Dashboards de acompanhamento',
-      'Análise de engajamento e cliques',
-      'Desempenho por publicação',
-      'Comparação por canal',
-      'Análise de conversão',
-      'Acompanhamento de vendas',
-      'Análise de comissões e custos disponíveis',
-      'Benchmarking de mercado',
-      'Relatórios e recomendações de otimização',
+      'Acompanhamento de alcance',
+      'Engajamento',
+      'Cliques',
+      'CTR',
+      'Leads, quando registrados',
+      'Conversões atribuídas, quando houver rastreamento',
+      'Indicadores de receita e vendas disponíveis',
+      'Benchmarking',
+      'Relatórios e recomendações',
     ],
-    deliverables: 'Painéis, relatórios analíticos, benchmarks e planos de ação.',
+    deliverables: 'Informação organizada, interpretação e orientação sobre as próximas ações.',
     accentHex: '#211735',
   },
 ];
 
-export const REAL_ESTATE_PAINS: string[] = [
-  'Tenho muitos imóveis, mas não consigo divulgar todos.',
-  'Minha imobiliária publica sem planejamento.',
-  'Não tenho equipe para criar artes e vídeos.',
-  'Preciso cobrar constantemente as publicações.',
-  'Não sei quais imóveis despertam mais interesse.',
-  'As pessoas perguntam, mas falta organização no encaminhamento.',
-  'Não sei quais canais geram mais acessos.',
-  'Não consigo medir adequadamente a movimentação das divulgações.',
+export const REAL_ESTATE_PAINS = [
+  {
+    title: 'Divulgação sem continuidade',
+    detail:
+      'Os imóveis entram e saem da comunicação sem uma rotina que acompanhe a carteira.',
+  },
+  {
+    title: 'Comunicação que não diferencia os imóveis',
+    detail:
+      'A divulgação repete a mesma abordagem e deixa de destacar o que torna cada imóvel relevante.',
+  },
+  {
+    title: 'Falta de visibilidade sobre as ações e os contatos gerados',
+    detail:
+      'A imobiliária investe na divulgação, mas encontra dificuldade para ver o que foi feito e de onde vieram os interessados.',
+  },
 ];
 
 export const REAL_ESTATE_SERVICES: string[] = [
@@ -399,15 +439,37 @@ export const REAL_ESTATE_SERVICES: string[] = [
   'Dashboards, relatórios e benchmarking',
 ];
 
-export const ECOMMERCE_PAINS: string[] = [
-  'Não consigo divulgar meus produtos com frequência.',
-  'Não tenho tempo para produzir conteúdo.',
-  'Não sei quais produtos priorizar.',
-  'Meus anúncios não apresentam bem os benefícios.',
-  'Tenho dificuldade para criar vídeos e criativos.',
-  'Não consigo manter uma rotina de campanhas.',
-  'Não sei quais publicações geram mais cliques.',
-  'Tenho dificuldade para acompanhar vendas e comissões.',
+export const ECOMMERCE_PAINS = [
+  {
+    title: 'Muitos produtos e pouca capacidade de organizar a divulgação',
+    detail:
+      'O catálogo cresce, mas a operação não consegue decidir o que comunicar primeiro.',
+  },
+  {
+    title: 'Conteúdo sem continuidade',
+    detail:
+      'A loja publica em alguns momentos e depois perde ritmo, sem uma sequência editorial.',
+  },
+  {
+    title: 'Tráfego sem clareza de conversão',
+    detail:
+      'Há visitas e cliques, mas falta leitura do que realmente encaminha o consumidor à compra.',
+  },
+  {
+    title: 'Custo de marketing sem compreensão adequada',
+    detail:
+      'A empresa investe tempo e recursos sem conseguir interpretar o que esse esforço está produzindo.',
+  },
+  {
+    title: 'Dificuldade de acompanhar ofertas, links e resultados',
+    detail:
+      'Ofertas e links se espalham, e a operação perde a origem do interesse gerado.',
+  },
+  {
+    title: 'Pouco aproveitamento de dúvidas e avaliações dos consumidores',
+    detail:
+      'Perguntas e avaliações existem, mas raramente voltam para a comunicação e para a próxima decisão.',
+  },
 ];
 
 export const ECOMMERCE_SERVICES: string[] = [
@@ -631,17 +693,17 @@ export const COMMERCIAL_MODEL = [
   {
     title: 'Implantação',
     description:
-      'Diagnóstico inicial, configuração, definição de estratégia, organização de acessos e preparação da operação antes do início do ciclo recorrente.',
+      'Diagnóstico, organização das informações, acessos, escopo, prioridades, linha de base e planejamento inicial.',
   },
   {
-    title: 'Mensalidade',
+    title: 'Operação mensal',
     description:
-      'Planejamento, produção, publicação, acompanhamento e otimização contínua conforme o escopo, canais e frequência contratados.',
+      'Execução recorrente do escopo: planejamento, produção, distribuição, acompanhamento, relatórios e recomendações previstos.',
   },
   {
     title: 'Serviços adicionais',
     description:
-      'Produção audiovisual especial, campanhas extras, novos canais, gestão de mídia paga, landing pages e integrações com CRM — somente quando contratados e com capacidade técnica confirmada.',
+      'Demandas específicas, audiovisual especial, campanhas extras, integrações, automações e atividades que excedam o escopo contratado.',
   },
 ];
 
@@ -938,4 +1000,293 @@ export const SERVICES_FAQ: FaqItem[] = [
     answer:
       'Solicitamos apenas informações essenciais para entender a operação e retornar contato, com consentimento expresso adequado à LGPD.',
   },
+];
+
+export const OPERATION_DEMOS = {
+  imobiliaria: {
+    kicker: 'Exemplo ilustrativo de operação — não representa case ou cliente real.',
+    title: 'A imobiliária tem bons imóveis, mas a divulgação não transmite seus diferenciais.',
+    routine:
+      'Os imóveis são publicados sem uma linha editorial consistente. Cada anúncio usa uma abordagem diferente. Os interessados fazem perguntas repetidas, mas as dúvidas não são aproveitadas para melhorar as próximas comunicações.',
+    steps: [
+      'Imóvel recebido para divulgação.',
+      'Organização das informações.',
+      'Definição do público e dos diferenciais.',
+      'Peça e copy.',
+      'Distribuição.',
+      'Indicadores e encaminhamento comercial.',
+    ],
+    beforeLabel: 'Antes — divulgação genérica',
+    before: 'Apartamento de 3 quartos, 90 m². Agende sua visita.',
+    afterLabel: 'Depois — comunicação orientada ao comprador',
+    after:
+      'Precisa de mais espaço para a rotina da família? Conheça este apartamento de 3 quartos, com [diferencial real do imóvel] e localização em [região]. Veja os detalhes e agende sua visita.',
+    note: 'Os campos entre colchetes devem ser preenchidos com características reais do imóvel. O exemplo não representa um anúncio ou resultado de cliente.',
+    receives:
+      'Planejamento da divulgação, peças e textos preparados, organização das publicações, caminhos de contato rastreáveis quando disponíveis e leitura dos indicadores contratados.',
+  },
+  ecommerce: {
+    kicker: 'Exemplo ilustrativo de operação — não representa case ou cliente real.',
+    title: 'A loja tem produtos e ofertas, mas não consegue organizar a comunicação em torno deles.',
+    routine:
+      'Os produtos são divulgados sem uma sequência clara. O conteúdo apresenta preço e características, mas nem sempre explica por que aquele produto interessa ao consumidor. A empresa também não consegue identificar facilmente quais links e publicações geram mais interesse.',
+    steps: [
+      'Produto e oferta organizados.',
+      'Peça e copy preparadas.',
+      'Link comercial definido.',
+      'Distribuição nos canais contratados.',
+      'Acompanhamento de cliques e dados disponíveis.',
+    ],
+    beforeLabel: 'Antes — foco apenas na oferta',
+    before: 'Organizador com desconto. Aproveite!',
+    afterLabel: 'Depois — foco na necessidade',
+    after:
+      'Quer aproveitar melhor o espaço da sua casa? Veja como este organizador pode ajudar na rotina e confira os detalhes, preço e disponibilidade.',
+    note: 'Exemplo de comunicação. Características, disponibilidade e condições precisam ser confirmadas antes da publicação.',
+    receives:
+      'Organização de produtos, planejamento de conteúdo, textos e peças, distribuição e acompanhamento dos dados disponíveis.',
+  },
+} as const;
+
+export const GOVERNANCE_ROWS = [
+  {
+    operadigi: 'Planejamento e execução do escopo',
+    client: 'Objetivos e informações do negócio',
+  },
+  {
+    operadigi: 'Produção dos materiais',
+    client: 'Validação de informações e aprovações',
+  },
+  {
+    operadigi: 'Organização das entregas',
+    client: 'Disponibilização de acessos',
+  },
+  {
+    operadigi: 'Acompanhamento dos indicadores disponíveis',
+    client: 'Dados e registros comerciais',
+  },
+  {
+    operadigi: 'Análise e recomendações',
+    client: 'Decisões comerciais e operacionais internas',
+  },
+];
+
+export const CLIENT_DELIVERABLES = [
+  {
+    title: 'Diagnóstico e planejamento',
+    items: [
+      'Levantamento da presença digital',
+      'Análise das informações disponíveis',
+      'Planejamento de prioridades',
+      'Calendário editorial e pauta',
+    ],
+  },
+  {
+    title: 'Produção e execução',
+    items: [
+      'Conteúdos e materiais conforme escopo',
+      'Textos e campanhas',
+      'Organização da distribuição',
+      'Acompanhamento da execução',
+    ],
+  },
+  {
+    title: 'Análise e evolução',
+    items: [
+      'Indicadores contratados',
+      'Relatórios',
+      'Interpretação dos dados',
+      'Recomendações e prioridades seguintes',
+    ],
+  },
+];
+
+export const ABOUT_PRINCIPLES = [
+  'Clareza sobre o escopo.',
+  'Responsabilidade na execução.',
+  'Comunicação orientada ao consumidor.',
+  'Decisões apoiadas por dados.',
+  'Transparência sobre limites e integrações.',
+  'Evolução contínua.',
+];
+
+export const CHANNEL_SCOPE_NOTE =
+  'Os canais e recursos utilizados são definidos de acordo com o segmento, os acessos disponíveis e o escopo contratado.';
+
+export const CHANNEL_GROUPS = [
+  {
+    id: 'redes',
+    title: 'Redes sociais',
+    platforms: ['Instagram', 'Facebook'],
+    activities: [
+      'Planejamento editorial',
+      'Artes e carrosséis',
+      'Stories',
+      'Legendas e copy',
+      'Roteiros para Reels',
+      'Campanhas e criativos',
+      'Organização da publicação',
+      'Distribuição conforme escopo',
+    ],
+  },
+  {
+    id: 'relacionamento',
+    title: 'Relacionamento',
+    platforms: ['WhatsApp Business'],
+    activities: [
+      'Links de contato',
+      'Direcionamento para atendimento',
+      'Organização de mensagens',
+      'Fluxos de interação contratados',
+      'Automação, quando tecnicamente disponível e homologada',
+    ],
+  },
+  {
+    id: 'busca',
+    title: 'Busca e presença digital',
+    platforms: ['Google', 'Google Business Profile', 'Google Ads, quando contratado'],
+    activities: [
+      'Presença local',
+      'Conteúdo para páginas',
+      'Busca orgânica, conforme escopo',
+      'Campanhas de anúncios, quando contratadas',
+    ],
+  },
+  {
+    id: 'proprios',
+    title: 'Canais próprios',
+    platforms: ['Sites', 'Landing pages', 'Lojas virtuais', 'Páginas comerciais'],
+    activities: [
+      'Conteúdo',
+      'Copy',
+      'Chamadas para conversão',
+      'Organização das informações',
+      'Acompanhamento de tráfego e eventos disponíveis',
+    ],
+  },
+  {
+    id: 'marketplaces',
+    title: 'Marketplaces e afiliados',
+    platforms: ['Shopee', 'Mercado Livre', 'Amazon'],
+    activities: [
+      'Organização de produtos e ofertas',
+      'Conteúdo promocional',
+      'Links rastreáveis',
+      'Organização da distribuição',
+      'Acompanhamento de cliques e dados disponíveis',
+    ],
+  },
+];
+
+export const SERVICE_EXPERIENCE_STEPS = [
+  {
+    step: '01',
+    title: 'Responsabilidade pela operação',
+    detail: 'A empresa sabe quem acompanha o trabalho contratado.',
+  },
+  {
+    step: '02',
+    title: 'Comunicação e organização das solicitações',
+    detail: 'Pedidos, materiais e pendências entram por um caminho combinado e ficam registrados.',
+  },
+  {
+    step: '03',
+    title: 'Planejamento, aprovações e acompanhamento das entregas',
+    detail: 'O ciclo de produção segue o escopo acordado, com o que depende de validação visível para o contratante.',
+  },
+  {
+    step: '04',
+    title: 'Relatórios e evolução',
+    detail: 'Os indicadores disponíveis são organizados e interpretados para o próximo ciclo.',
+  },
+];
+
+export const REAL_ESTATE_CHANNELS = [
+  'Instagram',
+  'Facebook',
+  'WhatsApp Business',
+  'Google',
+  'Site e landing pages',
+  'Portais, conforme acesso e contratação',
+];
+
+export const REAL_ESTATE_ACTIVITIES = [
+  'Organização dos imóveis prioritários para divulgação',
+  'Análise de público e posicionamento',
+  'Calendário editorial',
+  'Conteúdo institucional',
+  'Textos comerciais dos imóveis',
+  'Artes e carrosséis',
+  'Roteiros e vídeos',
+  'Campanhas promocionais',
+  'Organização da distribuição',
+  'Links e caminhos de contato',
+  'Análise de comentários e dúvidas',
+  'Acompanhamento dos indicadores disponíveis',
+];
+
+export const REAL_ESTATE_METRICS = [
+  'Alcance e engajamento',
+  'Cliques',
+  'Origem dos contatos',
+  'Leads registrados',
+  'Evolução para visitas e propostas, quando houver CRM ou registros confiáveis',
+  'Reputação e avaliações disponíveis',
+];
+
+export const ECOMMERCE_CHANNELS = [
+  'Instagram',
+  'Facebook',
+  'WhatsApp Business',
+  'Google',
+  'Site e loja virtual',
+  'Shopee',
+  'Mercado Livre',
+  'Amazon',
+];
+
+export const ECOMMERCE_ACTIVITIES = [
+  'Organização de produtos e categorias',
+  'Inteligência de ofertas',
+  'Planejamento comercial e editorial',
+  'Calendário',
+  'Descrições e copy',
+  'Criativos promocionais',
+  'Carrosséis e Stories',
+  'Roteiros de vídeos',
+  'Distribuição',
+  'Organização de links rastreáveis',
+  'Acompanhamento de cliques',
+  'Análise de vendas e comissões quando disponíveis',
+];
+
+export const ECOMMERCE_STORE_METRICS = [
+  'Alcance',
+  'Engajamento',
+  'Cliques',
+  'CTR',
+  'Sessões',
+  'Pedidos',
+  'Receita',
+  'Ticket médio',
+  'Clientes únicos',
+  'Recompra',
+  'Receita média por cliente',
+  'Margem',
+];
+
+export const AFFILIATE_METRICS = [
+  'Cliques',
+  'Vendas atribuídas',
+  'GMV',
+  'Comissões',
+];
+
+export const CONSUMER_VOICE_ITEMS = [
+  'Comentários',
+  'Dúvidas recorrentes',
+  'Avaliações',
+  'Objeções',
+  'Reclamações',
+  'Percepções sobre a marca',
 ];

@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { LearningTrails } from '../components/LearningTrails';
 import {
   COPY_COMPARISONS,
   MATURITY_QUESTIONS,
@@ -35,12 +36,12 @@ export function LabPage({ onNavigate, initialTool = 'maturidade' }: LabPageProps
 
   return (
     <main>
-      <section className="border-b border-line bg-white tech-grid-surface py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section className="border-b border-line bg-white py-16 sm:py-24">
+        <div className="site-container">
           <p className="text-sm font-medium text-violet-600">
             Laboratório OPERADigi · Sem cadastro
           </p>
-          <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.1rem,4.1vw,3.4rem)] font-bold leading-[1.08] tracking-tight text-plum-900">
+          <h1 className="mt-3 max-w-3xl">
             Ferramentas práticas para entender melhor sua operação de marketing.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -77,7 +78,7 @@ export function LabPage({ onNavigate, initialTool = 'maturidade' }: LabPageProps
       </section>
 
       <section className="bg-canvas-soft py-14 sm:py-20">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <div className="site-container max-w-5xl">
           <div key={activeTool} className="fluid-enter rounded-3xl border border-line bg-white p-6 sm:p-10">
             {activeTool === 'maturidade' && (
               <MaturityDiagnostic onNavigate={onNavigate} />
@@ -95,6 +96,12 @@ export function LabPage({ onNavigate, initialTool = 'maturidade' }: LabPageProps
               <CopyAnalyzer onNavigate={onNavigate} />
             )}
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-white py-14 sm:py-20">
+        <div className="site-container">
+          <LearningTrails onNavigate={onNavigate} />
         </div>
       </section>
     </main>
@@ -134,10 +141,10 @@ function MaturityDiagnostic({ onNavigate }: { onNavigate: (r: PageRoute) => void
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-display text-2xl font-bold text-plum-900 sm:text-3xl">
+        <h2>
           Diagnóstico de maturidade do marketing
         </h2>
-        <p className="mt-2 text-sm text-ink-muted">
+        <p className="mt-2 text-base text-ink-muted">
           Responda as 8 perguntas para identificar o que já está organizado e
           onde existem gargalos na sua operação.
         </p>
@@ -150,7 +157,7 @@ function MaturityDiagnostic({ onNavigate }: { onNavigate: (r: PageRoute) => void
             className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="max-w-xl">
-              <span className="text-xs font-semibold text-violet-600">
+              <span className="text-sm font-semibold text-violet-600">
                 {q.area}
               </span>
               <p className="mt-1 text-sm font-medium text-plum-900 sm:text-base">
@@ -167,7 +174,7 @@ function MaturityDiagnostic({ onNavigate }: { onNavigate: (r: PageRoute) => void
                   key={opt.label}
                   type="button"
                   onClick={() => handleSelect(q.id, opt.val)}
-                  className={`cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors ${
                     answers[q.id] === opt.val
                       ? 'bg-violet-600 text-white'
                       : 'border border-line bg-canvas-soft text-ink-muted hover:text-plum-900'
@@ -185,7 +192,7 @@ function MaturityDiagnostic({ onNavigate }: { onNavigate: (r: PageRoute) => void
         <div className="fluid-enter rounded-3xl bg-plum-900 p-7 text-white">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold text-gold-500">
+              <p className="text-sm font-semibold text-gold-500">
                 Resultado do diagnóstico
               </p>
               <h3 className="mt-1 font-display text-2xl font-bold">
@@ -204,7 +211,7 @@ function MaturityDiagnostic({ onNavigate }: { onNavigate: (r: PageRoute) => void
           <div className="mt-6 grid gap-4 sm:grid-cols-4">
             {scoresByArea.map((s) => (
               <div key={s.area} className="rounded-2xl bg-white/10 p-4">
-                <p className="text-xs text-white/75">{s.area}</p>
+                <p className="text-sm text-white/75">{s.area}</p>
                 <p className="mt-1 font-mono text-xl font-bold tabular-nums">
                   {s.pct}%
                 </p>
@@ -237,7 +244,7 @@ function MaturityDiagnostic({ onNavigate }: { onNavigate: (r: PageRoute) => void
           </div>
         </div>
       ) : (
-        <p className="text-xs text-ink-subtle">
+        <p className="text-sm text-ink-subtle">
           Respondidas: {totalAnswered} de {MATURITY_QUESTIONS.length}. Complete
           todas para ver a leitura por área.
         </p>
@@ -263,7 +270,7 @@ function TicketSimulator({ onNavigate }: { onNavigate: (r: PageRoute) => void })
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-display text-2xl font-bold text-plum-900 sm:text-3xl">
+        <h2>
           Simulador de ticket médio e receita por cliente
         </h2>
         <p className="mt-2 text-sm text-ink-muted">
@@ -318,30 +325,30 @@ function TicketSimulator({ onNavigate }: { onNavigate: (r: PageRoute) => void })
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-line bg-canvas-soft p-5">
-          <p className="text-xs text-ink-subtle">Ticket médio por pedido</p>
+          <p className="text-sm text-ink-subtle">Ticket médio por pedido</p>
           <p className="mt-1 font-mono text-2xl font-bold text-plum-900 tabular-nums">
             {fmt(avgTicket)}
           </p>
-          <p className="mt-1 text-xs text-ink-subtle">Receita ÷ pedidos</p>
+          <p className="mt-1 text-sm text-ink-subtle">Receita ÷ pedidos</p>
         </div>
         <div className="rounded-2xl border border-line bg-canvas-soft p-5">
-          <p className="text-xs text-ink-subtle">Receita média por cliente</p>
+          <p className="text-sm text-ink-subtle">Receita média por cliente</p>
           <p className="mt-1 font-mono text-2xl font-bold text-plum-900 tabular-nums">
             {fmt(revPerCustomer)}
           </p>
-          <p className="mt-1 text-xs text-ink-subtle">
+          <p className="mt-1 text-sm text-ink-subtle">
             Frequência média: {purchaseFreq.toFixed(2).replace('.', ',')} pedido(s)
           </p>
         </div>
         <div className="rounded-2xl border border-violet-500/30 bg-iris-50 p-5">
-          <p className="text-xs font-semibold text-violet-700">
+          <p className="text-sm font-semibold text-violet-700">
             Cenário ({ticketDeltaPct >= 0 ? '+' : ''}
             {ticketDeltaPct}% no ticket)
           </p>
           <p className="mt-1 font-mono text-2xl font-bold text-plum-900 tabular-nums">
             {fmt(projectedRevenue)}
           </p>
-          <p className="mt-1 text-xs text-ink-muted">
+          <p className="mt-1 text-sm text-ink-muted">
             Novo ticket hipotético: {fmt(projectedTicket)}
           </p>
         </div>
@@ -387,7 +394,7 @@ function PresenceChecklist({ onNavigate }: { onNavigate: (r: PageRoute) => void 
     <div className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-bold text-plum-900 sm:text-3xl">
+          <h2>
             Checklist de presença digital
           </h2>
           <p className="mt-2 text-sm text-ink-muted">
@@ -418,7 +425,7 @@ function PresenceChecklist({ onNavigate }: { onNavigate: (r: PageRoute) => void 
               >
                 {isDone && <Check className="h-3.5 w-3.5" />}
               </span>
-              <span className="text-xs font-semibold text-violet-600 w-24 shrink-0">
+              <span className="text-sm font-semibold text-violet-600 w-24 shrink-0">
                 {item.category}
               </span>
               <span
@@ -483,7 +490,7 @@ function WeeklyPlanner({ onNavigate }: { onNavigate: (r: PageRoute) => void }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-bold text-plum-900 sm:text-3xl">
+          <h2>
             Planejador semanal de conteúdo
           </h2>
           <p className="mt-2 text-sm text-ink-muted">
@@ -498,7 +505,7 @@ function WeeklyPlanner({ onNavigate }: { onNavigate: (r: PageRoute) => void }) {
               key={s}
               type="button"
               onClick={() => setSegment(s)}
-              className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
+              className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold ${
                 segment === s
                   ? 'bg-plum-900 text-white'
                   : 'border border-line bg-canvas-soft text-ink-muted'
@@ -516,13 +523,13 @@ function WeeklyPlanner({ onNavigate }: { onNavigate: (r: PageRoute) => void }) {
             <span className="font-display text-sm font-bold text-plum-900 sm:col-span-2">
               {row.dia}
             </span>
-            <span className="text-xs font-semibold text-violet-600 sm:col-span-2">
+            <span className="text-sm font-semibold text-violet-600 sm:col-span-2">
               {row.formato}
             </span>
             <span className="text-sm text-plum-900 sm:col-span-5">
               {row.tema}
             </span>
-            <span className="text-xs text-ink-subtle sm:col-span-3 sm:text-right">
+            <span className="text-sm text-ink-subtle sm:col-span-3 sm:text-right">
               {row.cta}
             </span>
           </div>
@@ -559,7 +566,7 @@ function CopyAnalyzer({ onNavigate }: { onNavigate: (r: PageRoute) => void }) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-2xl font-bold text-plum-900 sm:text-3xl">
+        <h2>
           Analisador de comunicação
         </h2>
         <p className="mt-2 text-sm text-ink-muted">
@@ -574,7 +581,7 @@ function CopyAnalyzer({ onNavigate }: { onNavigate: (r: PageRoute) => void }) {
             key={c.id}
             type="button"
             onClick={() => setSelectedId(c.id)}
-            className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
+            className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold ${
               selectedId === c.id
                 ? 'bg-violet-600 text-white'
                 : 'border border-line bg-canvas-soft text-ink-muted'
@@ -587,7 +594,7 @@ function CopyAnalyzer({ onNavigate }: { onNavigate: (r: PageRoute) => void }) {
 
       <div className="grid gap-5 md:grid-cols-2">
         <div className="rounded-2xl border border-line bg-canvas-soft p-6">
-          <p className="text-xs font-semibold text-ink-subtle">
+          <p className="text-sm font-semibold text-ink-subtle">
             Copy genérica
           </p>
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">
@@ -595,7 +602,7 @@ function CopyAnalyzer({ onNavigate }: { onNavigate: (r: PageRoute) => void }) {
           </p>
         </div>
         <div className="rounded-2xl border border-violet-500/30 bg-iris-50 p-6">
-          <p className="text-xs font-semibold text-violet-700">
+          <p className="text-sm font-semibold text-violet-700">
             Copy orientada ao público
           </p>
           <p className="mt-3 text-sm leading-relaxed text-plum-900">
@@ -605,7 +612,7 @@ function CopyAnalyzer({ onNavigate }: { onNavigate: (r: PageRoute) => void }) {
       </div>
 
       <div className="rounded-2xl border border-line bg-white p-5">
-        <p className="text-xs font-semibold text-ink-subtle">
+        <p className="text-sm font-semibold text-ink-subtle">
           O que mudou na prática
         </p>
         <ul className="mt-3 space-y-2 text-sm text-plum-900">

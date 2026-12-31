@@ -16,7 +16,7 @@ export function KnowledgeSection({ onNavigate }: KnowledgeSectionProps) {
       id="conhecimento"
       className="scroll-mt-20 border-b border-line bg-canvas-soft py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="site-container">
         <div className="max-w-3xl">
           <p className="text-sm font-medium text-violet-600">
             Área de conhecimento

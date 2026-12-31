@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { WhatsAppButton } from './components/WhatsAppButton';
-import { PageRoute, ROUTE_SEO } from './data/siteData';
+import { PageRoute, ROUTE_SEO, SITE_ORIGIN } from './data/siteData';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { EcommercePage } from './pages/EcommercePage';
@@ -48,7 +48,6 @@ export default function App() {
       ? resolveRouteFromPath(window.location.pathname)
       : 'home',
   );
-  const [selectedPainIds, setSelectedPainIds] = useState<string[]>([]);
   const [pendingArticleId, setPendingArticleId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -64,7 +63,7 @@ export default function App() {
       if (el) el.setAttribute('content', content);
     };
 
-    const canonicalUrl = `${window.location.origin}${seo.path}`;
+    const canonicalUrl = `${SITE_ORIGIN}${seo.path}`;
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
 
@@ -122,6 +121,9 @@ export default function App() {
     }
 
     trackEvent(ROUTE_VIEW_EVENTS[route], { title: seo.title });
+    if (route === 'imobiliarias' || route === 'ecommerce') {
+      trackEvent('view_segment', { segment: route });
+    }
   }, [route]);
 
   useEffect(() => {
@@ -158,12 +160,6 @@ export default function App() {
     handleNavigate('radar');
   };
 
-  const handleTogglePain = (id: string) => {
-    setSelectedPainIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-  };
-
   return (
     <div className="min-h-screen bg-white text-ink-main">
       <Navbar currentRoute={route} onNavigate={handleNavigate} />
@@ -172,8 +168,6 @@ export default function App() {
         <HomePage
           onNavigate={handleNavigate}
           onOpenArticle={handleOpenArticle}
-          selectedPainIds={selectedPainIds}
-          onTogglePain={handleTogglePain}
         />
       )}
       {route === 'solucoes' && <SolutionsPage onNavigate={handleNavigate} />}
@@ -195,14 +189,14 @@ export default function App() {
       {route === 'servicos' && <ServicesPage />}
       {route === 'sobre' && <AboutPage onNavigate={handleNavigate} />}
       {route === 'contato' && (
-        <ContactPage
-          onNavigate={handleNavigate}
-          selectedPainIds={selectedPainIds}
-        />
+        <ContactPage onNavigate={handleNavigate} />
       )}
 
       <Footer onNavigate={handleNavigate} />
-      <WhatsAppButton currentPage={ROUTE_SEO[route].breadcrumbName} />
+      <WhatsAppButton
+        currentPage={ROUTE_SEO[route].breadcrumbName}
+        currentRoute={route}
+      />
     </div>
   );
 }

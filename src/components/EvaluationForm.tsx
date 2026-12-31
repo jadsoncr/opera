@@ -2,31 +2,32 @@ import { Check, CheckCircle2, Copy, Mail, MessageCircle } from 'lucide-react';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import {
   BUYER_PAINS_THREE,
+  CONTACT_EMAIL,
   DIFFICULTY_OPTIONS,
   PAIN_POINTS,
   WHATSAPP_NUMBER,
 } from '../data/siteData';
-import { captureAttribution, trackEvent } from '../utils/analytics';
+import { captureAttribution, trackEvent, trackWhatsAppClick } from '../utils/analytics';
 
 interface EvaluationFormProps {
-  defaultSegment?: 'Imobiliária' | 'E-commerce';
+  defaultSegment?: 'Imobiliária' | 'E-commerce' | '';
   selectedPainIds?: string[];
   heading?: string;
   subheading?: string;
 }
 
 export function EvaluationForm({
-  defaultSegment = 'Imobiliária',
+  defaultSegment = '',
   selectedPainIds = [],
-  heading = 'Vamos entender o que sua empresa precisa terceirizar?',
-  subheading = 'Conte um pouco sobre seu negócio e as dificuldades que enfrenta na operação de marketing. Vamos avaliar sua necessidade e apresentar uma proposta personalizada.',
+  heading = 'Vamos entender o que sua empresa precisa organizar no marketing?',
+  subheading = 'Conte o cenário atual. O site prepara um resumo para você encaminhar pelo WhatsApp ou e-mail. A OPERADigi só recebe a solicitação depois desse envio.',
 }: EvaluationFormProps) {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [segment, setSegment] = useState<string>(defaultSegment);
   const [channel, setChannel] = useState('');
   const [contact, setContact] = useState('');
-  const [difficulty, setDifficulty] = useState<string>(DIFFICULTY_OPTIONS[0]);
+  const [difficulty, setDifficulty] = useState('');
   const [lgpdConsent, setLgpdConsent] = useState(false);
   const [showPrivacyNote, setShowPrivacyNote] = useState(false);
   const [error, setError] = useState('');
@@ -41,7 +42,7 @@ export function EvaluationForm({
   const markFormStart = () => {
     if (!formStartedRef.current) {
       formStartedRef.current = true;
-      trackEvent('form_start', { segment });
+      trackEvent('form_start', { segment: segment || 'nao_informado' });
     }
   };
 
@@ -81,6 +82,14 @@ export function EvaluationForm({
       setError('Preencha nome, empresa, site ou Instagram e seu contato.');
       return;
     }
+    if (!segment) {
+      setError('Selecione o segmento da empresa.');
+      return;
+    }
+    if (!difficulty) {
+      setError('Selecione a principal dificuldade da operação.');
+      return;
+    }
     const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.trim());
     const digits = contact.replace(/\D/g, '');
     if (!looksLikeEmail && digits.length < 10) {
@@ -88,7 +97,7 @@ export function EvaluationForm({
       return;
     }
     if (!lgpdConsent) {
-      setError('Confirme o consentimento para uso dos dados conforme a LGPD.');
+      setError('Confirme o consentimento para uso dos dados.');
       return;
     }
 
@@ -115,46 +124,45 @@ export function EvaluationForm({
   return (
     <section
       id="avaliacao"
-      className="scroll-mt-20 border-t border-line bg-canvas-soft py-20 sm:py-24"
+      className="scroll-mt-24 border-t border-line bg-canvas-soft section-space"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="site-container">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
             <p className="text-sm font-medium text-violet-600">
-              Avaliação comercial personalizada
+              Avaliação comercial
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-plum-900 sm:text-4xl">
-              {heading}
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-ink-muted">
+            <h2 className="mt-3">{heading}</h2>
+            <p className="mt-5 text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
               {subheading}
             </p>
-            <div className="mt-8 space-y-2.5 border-t border-line pt-6 text-sm text-ink-muted">
-              <p>Sem preços públicos antes de dimensionar o escopo.</p>
-              <p>Implantação, mensalidade e serviços adicionais separados com clareza.</p>
-              <p>Origem e segmento registrados automaticamente para agilizar o diagnóstico.</p>
+            <div className="mt-8 space-y-3 border-t border-line pt-6 text-base text-ink-muted">
+              <p>Depois do envio, você encaminha o resumo pelo WhatsApp ou e-mail.</p>
+              <p>O próximo passo é uma conversa de diagnóstico para entender a operação.</p>
+              <p>Não publicamos preços antes de dimensionar o escopo.</p>
+              <p>Implantação, operação mensal e serviços adicionais são explicados com clareza.</p>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-line bg-white p-6 shadow-[0_18px_50px_-34px_rgba(33,23,53,0.18)] sm:p-8">
+            <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
               {submitted ? (
                 <div className="fluid-enter space-y-5">
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-violet-600" />
                     <div>
                       <h3 className="font-display text-xl font-bold text-plum-900">
-                        Avaliação registrada com sucesso
+                        Resumo pronto para envio
                       </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                        Seu briefing está pronto com segmento e origem
-                        capturados. Envie diretamente pelo WhatsApp ou copie o
-                        resumo abaixo.
+                      <p className="mt-2 text-base leading-relaxed text-ink-muted">
+                        O site não envia o formulário automaticamente. Copie o
+                        resumo ou continue pelo WhatsApp ou e-mail para que a
+                        OPERADigi receba sua solicitação.
                       </p>
                     </div>
                   </div>
 
-                  <pre className="overflow-x-auto whitespace-pre-wrap rounded-2xl border border-line bg-canvas-soft p-4 font-mono text-xs leading-relaxed text-plum-900">
+                  <pre className="overflow-x-auto whitespace-pre-wrap rounded-2xl border border-line bg-canvas-soft p-4 font-mono text-sm leading-relaxed text-plum-900">
                     {summaryText}
                   </pre>
 
@@ -163,13 +171,19 @@ export function EvaluationForm({
                       href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summaryText)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() =>
-                        trackEvent('click_whatsapp', {
-                          source: 'form_confirmation',
+                      onClick={() => {
+                        trackWhatsAppClick('form_confirmation', {
                           segment,
-                        })
-                      }
-                      className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-plum-900 transition-colors hover:bg-gold-400"
+                        });
+                        trackEvent('generate_lead', {
+                          segment,
+                          origin: attribution.utm_source,
+                          has_campaign: Boolean(attribution.utm_campaign),
+                          lead_status: 'encaminhamento_iniciado',
+                          channel: 'whatsapp',
+                        });
+                      }}
+                      className="btn-primary"
                     >
                       <MessageCircle className="h-4 w-4" />
                       Continuar no WhatsApp
@@ -177,16 +191,25 @@ export function EvaluationForm({
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-plum-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-600"
+                      className="btn-dark"
                     >
                       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                       {copied ? 'Resumo copiado' : 'Copiar resumo'}
                     </button>
                     <a
-                      href={`mailto:contato@operadigi.com.br?subject=${encodeURIComponent(
+                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                         `Avaliação Operação Digital — ${company}`,
                       )}&body=${encodeURIComponent(summaryText)}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-white px-5 py-2.5 text-sm font-semibold text-plum-900 transition-colors hover:bg-canvas-soft"
+                      className="btn-secondary"
+                      onClick={() =>
+                        trackEvent('generate_lead', {
+                          segment,
+                          origin: attribution.utm_source,
+                          has_campaign: Boolean(attribution.utm_campaign),
+                          lead_status: 'encaminhamento_iniciado',
+                          channel: 'email',
+                        })
+                      }
                     >
                       <Mail className="h-4 w-4" />
                       Enviar por e-mail
@@ -204,55 +227,60 @@ export function EvaluationForm({
                 <form
                   onSubmit={handleSubmit}
                   onFocusCapture={markFormStart}
+                  onChangeCapture={markFormStart}
                   noValidate
                   className="space-y-5"
                 >
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="eval-name" className="block text-sm font-medium text-plum-900">
+                      <label htmlFor="eval-name" className="block text-base font-medium text-plum-900">
                         Nome
                       </label>
                       <input
                         id="eval-name"
                         type="text"
+                        autoComplete="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Seu nome"
-                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-sm text-plum-900 placeholder:text-ink-subtle/70 focus:border-violet-500 focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-3 text-base text-plum-900 placeholder:text-ink-subtle focus:border-violet-500 focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label htmlFor="eval-company" className="block text-sm font-medium text-plum-900">
+                      <label htmlFor="eval-company" className="block text-base font-medium text-plum-900">
                         Nome da empresa
                       </label>
                       <input
                         id="eval-company"
                         type="text"
+                        autoComplete="organization"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Nome da empresa"
-                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-sm text-plum-900 placeholder:text-ink-subtle/70 focus:border-violet-500 focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-3 text-base text-plum-900 placeholder:text-ink-subtle focus:border-violet-500 focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="eval-segment" className="block text-sm font-medium text-plum-900">
+                      <label htmlFor="eval-segment" className="block text-base font-medium text-plum-900">
                         Segmento
                       </label>
                       <select
                         id="eval-segment"
                         value={segment}
                         onChange={(e) => setSegment(e.target.value)}
-                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-sm text-plum-900 focus:border-violet-500 focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-3 text-base text-plum-900 focus:border-violet-500 focus:outline-none"
                       >
+                        <option value="">Selecione o segmento</option>
                         <option value="Imobiliária">Imobiliária</option>
                         <option value="E-commerce">E-commerce</option>
+                        <option value="Operação de afiliados">Operação de afiliados</option>
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="eval-channel" className="block text-sm font-medium text-plum-900">
+                      <label htmlFor="eval-channel" className="block text-base font-medium text-plum-900">
                         Site ou Instagram
                       </label>
                       <input
@@ -261,35 +289,37 @@ export function EvaluationForm({
                         value={channel}
                         onChange={(e) => setChannel(e.target.value)}
                         placeholder="@suaempresa ou site.com.br"
-                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-sm text-plum-900 placeholder:text-ink-subtle/70 focus:border-violet-500 focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-3 text-base text-plum-900 placeholder:text-ink-subtle focus:border-violet-500 focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="eval-contact" className="block text-sm font-medium text-plum-900">
+                      <label htmlFor="eval-contact" className="block text-base font-medium text-plum-900">
                         WhatsApp ou e-mail
                       </label>
                       <input
                         id="eval-contact"
                         type="text"
+                        autoComplete="email"
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         placeholder="(11) 99999-9999 ou voce@empresa.com.br"
-                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-sm text-plum-900 placeholder:text-ink-subtle/70 focus:border-violet-500 focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-3 text-base text-plum-900 placeholder:text-ink-subtle focus:border-violet-500 focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label htmlFor="eval-difficulty" className="block text-sm font-medium text-plum-900">
+                      <label htmlFor="eval-difficulty" className="block text-base font-medium text-plum-900">
                         Principal dificuldade
                       </label>
                       <select
                         id="eval-difficulty"
                         value={difficulty}
                         onChange={(e) => setDifficulty(e.target.value)}
-                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-sm text-plum-900 focus:border-violet-500 focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-line-strong bg-white px-3.5 py-3 text-base text-plum-900 focus:border-violet-500 focus:outline-none"
                       >
+                        <option value="">Selecione a principal dificuldade</option>
                         {DIFFICULTY_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>
                             {opt}
@@ -300,16 +330,16 @@ export function EvaluationForm({
                   </div>
 
                   {selectedPainLabels.length > 0 && (
-                    <div className="rounded-2xl border border-line bg-iris-50 px-4 py-3 text-xs leading-relaxed text-plum-900">
+                    <div className="rounded-2xl border border-line bg-iris-50 px-4 py-3 text-sm leading-relaxed text-plum-900">
                       <span className="font-semibold text-violet-700">
-                        Desafios selecionados na página:
+                        Situações marcadas na página:
                       </span>{' '}
                       {selectedPainLabels.join(' · ')}
                     </div>
                   )}
 
                   <div className="space-y-2">
-                    <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-ink-muted">
+                    <label className="flex cursor-pointer items-start gap-2.5 text-base leading-relaxed text-ink-muted">
                       <input
                         type="checkbox"
                         checked={lgpdConsent}
@@ -318,19 +348,21 @@ export function EvaluationForm({
                       />
                       <span>
                         Concordo em fornecer meus dados exclusivamente para
-                        avaliação comercial e retorno da OPERADigi, conforme a
-                        LGPD.{' '}
+                        avaliação comercial e retorno da OPERADigi.{' '}
                         <button
                           type="button"
                           onClick={() => setShowPrivacyNote((prev) => !prev)}
                           className="cursor-pointer font-semibold text-violet-700 underline underline-offset-2"
                         >
-                          Política de privacidade
+                          Como usamos seus dados
                         </button>
                       </span>
                     </label>
                     {showPrivacyNote && (
-                      <p className="fluid-enter rounded-xl border border-line bg-canvas-soft p-3 text-xs leading-relaxed text-ink-subtle">
+                      <p
+                        id="uso-de-dados"
+                        className="fluid-enter rounded-xl border border-line bg-canvas-soft p-3 text-sm leading-relaxed text-ink-muted"
+                      >
                         Seus dados são utilizados apenas para preparar a
                         avaliação da sua operação digital e realizar o retorno
                         solicitado. Não comercializamos nem compartilhamos
@@ -350,11 +382,8 @@ export function EvaluationForm({
                     </p>
                   )}
 
-                  <button
-                    type="submit"
-                    className="w-full cursor-pointer whitespace-nowrap rounded-full bg-gold-500 px-6 py-3.5 text-sm font-bold text-plum-900 transition-all duration-150 hover:bg-gold-400 sm:w-auto"
-                  >
-                    Solicitar avaliação da minha operação digital
+                  <button type="submit" className="btn-primary w-full sm:w-auto">
+                    Avaliar minha operação
                   </button>
                 </form>
               )}
