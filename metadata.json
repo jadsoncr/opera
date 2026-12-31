@@ -1,0 +1,6 @@
+{
+  "name": "OPERADigi",
+  "description": "Operações digitais e marketing terceirizado para imobiliárias e e-commerce. Planejamento, criação, distribuição, automação e análise de dados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
