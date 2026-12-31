@@ -166,7 +166,7 @@ export function RadarPage({
           </p>
 
           <div className="mt-8">
-            <EditorialCover motif={activeArticle.coverMotif} />
+            <EditorialCover motif={activeArticle.coverMotif} alt={activeArticle.title} />
           </div>
 
           {/* Índice interno */}
@@ -400,6 +400,7 @@ export function RadarPage({
                     >
                       <EditorialCover
                         motif={article.coverMotif}
+                        alt={article.title}
                         className="transition-transform duration-200 group-hover:-translate-y-1"
                       />
                     </button>

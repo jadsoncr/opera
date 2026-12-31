@@ -4,6 +4,7 @@ export const WHATSAPP_DISPLAY = '(21) 98855-1085';
 export type PageRoute =
   | 'home'
   | 'solucoes'
+  | 'como-trabalhamos'
   | 'radar'
   | 'laboratorio'
   | 'imobiliarias'
@@ -24,11 +25,19 @@ export interface RouteSeoMeta {
 export const ROUTE_SEO: Record<PageRoute, RouteSeoMeta> = {
   home: {
     path: '/',
-    title: 'OPERADigi | Marketing Terceirizado, Radar e Laboratório',
+    title: 'OPERADigi | Marketing orientado pela experiência do cliente e por dados',
     description:
-      'Um lugar para entender, aprender e melhorar seu marketing. Soluções terceirizadas para imobiliárias e e-commerce, Radar editorial e ferramentas práticas.',
-    focusKeyword: 'Terceirização de marketing digital',
+      'Assumimos a operação de marketing digital da sua empresa conectando comunicação, relacionamento e dados para fortalecer reputação, experiência e valor do cliente.',
+    focusKeyword: 'Marketing digital terceirizado',
     breadcrumbName: 'Início',
+  },
+  'como-trabalhamos': {
+    path: '/como-trabalhamos',
+    title: 'Como Trabalhamos | Ciclo Escutar, Planejar, Executar e Evoluir | OPERADigi',
+    description:
+      'Conheça nossa metodologia contínua, as quatro competências de execução, os indicadores acompanhados e nossa infraestrutura interna de apoio.',
+    focusKeyword: 'Metodologia de operação de marketing digital',
+    breadcrumbName: 'Como trabalhamos',
   },
   solucoes: {
     path: '/solucoes',
@@ -162,6 +171,109 @@ export const SOLUTION_HIGHLIGHTS: string[] = [
   'Automação de interações',
   'Links comerciais',
   'Dashboards e benchmarking',
+];
+
+export const BUYER_PAINS_THREE = [
+  {
+    id: 'relacionamento',
+    label: 'Relacionamento e continuidade',
+    quote:
+      '“Tenho pessoas interessadas, mas não consigo manter um relacionamento consistente.”',
+    detail:
+      'As interações chegam sem fluxo organizado e a comunicação não acompanha o tempo de decisão do cliente.',
+  },
+  {
+    id: 'reputacao',
+    label: 'Comunicação e reputação',
+    quote:
+      '“Minha comunicação não transmite tudo o que oferecemos — e não aproveitamos comentários e avaliações.”',
+    detail:
+      'Dúvidas repetidas e sinais da experiência real dos consumidores ficam perdidos no atendimento do dia a dia.',
+  },
+  {
+    id: 'valor',
+    label: 'Experiência e valor do cliente',
+    quote:
+      '“Meus clientes compram, mas não sei se o marketing melhora a experiência ou aumenta o valor de cada cliente.”',
+    detail:
+      'Falta conectar o que é publicado à recorrência, ao ticket médio e à qualidade real da jornada.',
+  },
+];
+
+export const METHODOLOGY_CYCLE = [
+  {
+    step: '01',
+    title: 'Escutamos',
+    description:
+      'Comentários, avaliações, dúvidas, reclamações e comportamento real dos consumidores.',
+    colorHex: '#211735',
+  },
+  {
+    step: '02',
+    title: 'Planejamos',
+    description:
+      'Estratégia, personas, conteúdo e comunicação comercial alinhados às prioridades do negócio.',
+    colorHex: '#8B5CF6',
+  },
+  {
+    step: '03',
+    title: 'Executamos',
+    description:
+      'Publicações, campanhas, relacionamento e encaminhamentos organizados com cadência semanal.',
+    colorHex: '#F1BE3B',
+  },
+  {
+    step: '04',
+    title: 'Evoluímos',
+    description:
+      'Reputação, experiência, indicadores e valor por cliente guiando o próximo ciclo.',
+    colorHex: '#211735',
+  },
+];
+
+export const OUTCOME_DIMENSIONS = [
+  {
+    title: 'Experiência',
+    summary: 'Satisfação, respostas e qualidade das interações.',
+    metrics: 'CSAT · NPS · Tempo de resposta',
+  },
+  {
+    title: 'Reputação',
+    summary: 'Avaliações, percepção e confiança construída.',
+    metrics: 'Nota média · Avaliações · Taxa de resposta',
+  },
+  {
+    title: 'Valor do cliente',
+    summary: 'Ticket médio, recorrência e receita por cliente.',
+    metrics: 'Ticket médio · Recompra · LTV estimado',
+  },
+];
+
+export const MEASUREMENT_FRAMEWORK = [
+  {
+    dimension: 'Experiência',
+    indicators: 'CSAT, NPS, tempo de resposta e satisfação',
+  },
+  {
+    dimension: 'Reputação',
+    indicators: 'Nota média, avaliações, volume e taxa de respostas',
+  },
+  {
+    dimension: 'Marketing',
+    indicators: 'Alcance, engajamento, cliques e CTR',
+  },
+  {
+    dimension: 'Aquisição',
+    indicators: 'Leads, origem e conversão (ex.: contato → visita → proposta)',
+  },
+  {
+    dimension: 'Relacionamento',
+    indicators: 'Frequência, recompra e retenção',
+  },
+  {
+    dimension: 'Valor',
+    indicators: 'Ticket médio por pedido, receita por cliente e LTV',
+  },
 ];
 
 export interface ServiceArea {

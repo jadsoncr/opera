@@ -7,6 +7,7 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { EcommercePage } from './pages/EcommercePage';
 import { HomePage } from './pages/HomePage';
+import { HowWeWorkPage } from './pages/HowWeWorkPage';
 import { LabPage } from './pages/LabPage';
 import { RadarPage } from './pages/RadarPage';
 import { RealEstatePage } from './pages/RealEstatePage';
@@ -17,6 +18,7 @@ import { captureAttribution, trackEvent } from './utils/analytics';
 function resolveRouteFromPath(pathname: string): PageRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/solucoes') return 'solucoes';
+  if (clean === '/como-trabalhamos') return 'como-trabalhamos';
   if (clean === '/radar') return 'radar';
   if (clean === '/laboratorio') return 'laboratorio';
   if (clean === '/imobiliarias') return 'imobiliarias';
@@ -30,6 +32,7 @@ function resolveRouteFromPath(pathname: string): PageRoute {
 const ROUTE_VIEW_EVENTS: Record<PageRoute, Parameters<typeof trackEvent>[0]> = {
   home: 'view_home',
   solucoes: 'view_solutions',
+  'como-trabalhamos': 'view_services',
   radar: 'view_radar',
   laboratorio: 'view_lab',
   imobiliarias: 'view_real_estate',
@@ -174,6 +177,9 @@ export default function App() {
         />
       )}
       {route === 'solucoes' && <SolutionsPage onNavigate={handleNavigate} />}
+      {route === 'como-trabalhamos' && (
+        <HowWeWorkPage onNavigate={handleNavigate} />
+      )}
       {route === 'radar' && (
         <RadarPage
           onNavigate={handleNavigate}

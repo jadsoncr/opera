@@ -1,12 +1,21 @@
 import { Check } from 'lucide-react';
+import { EditorialCover } from '../components/EditorialCover';
 import { EvaluationForm } from '../components/EvaluationForm';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { VeracityMatrix } from '../components/VeracityMatrix';
+import { RadarArticle } from '../data/editorialData';
 import {
   COMMERCIAL_MODEL,
   SERVICE_AREAS,
   SERVICES_FAQ,
 } from '../data/siteData';
+
+const SERVICE_COVER_MAP: Record<string, RadarArticle['coverMotif']> = {
+  inteligencia: 'dialogue',
+  criacao: 'grid',
+  distribuicao: 'layers',
+  analise: 'bars',
+};
 
 export function ServicesPage() {
   return (
@@ -36,17 +45,16 @@ export function ServicesPage() {
                 className="grid gap-8 py-12 lg:grid-cols-12 lg:items-start"
               >
                 <div className="lg:col-span-5">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: area.accentHex }}
-                    />
-                    <span className="font-mono text-sm font-semibold text-violet-600">
-                      {area.index}
-                    </span>
-                  </div>
-                  <h2 className="mt-2 font-display text-2xl font-bold text-plum-900">
+                  <EditorialCover
+                    motif={SERVICE_COVER_MAP[area.id] ?? 'waves'}
+                    aspectClass="aspect-[16/9]"
+                    alt={area.title}
+                    className="mb-5"
+                  />
+                  <span className="font-mono text-xs font-semibold text-violet-600 tabular-nums">
+                    {area.index}
+                  </span>
+                  <h2 className="mt-1.5 font-display text-2xl font-bold text-plum-900">
                     {area.title}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">

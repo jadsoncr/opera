@@ -1,6 +1,11 @@
 import { Check, CheckCircle2, Copy, Mail, MessageCircle } from 'lucide-react';
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { DIFFICULTY_OPTIONS, PAIN_POINTS, WHATSAPP_NUMBER } from '../data/siteData';
+import {
+  BUYER_PAINS_THREE,
+  DIFFICULTY_OPTIONS,
+  PAIN_POINTS,
+  WHATSAPP_NUMBER,
+} from '../data/siteData';
 import { captureAttribution, trackEvent } from '../utils/analytics';
 
 interface EvaluationFormProps {
@@ -40,9 +45,14 @@ export function EvaluationForm({
     }
   };
 
-  const selectedPainLabels = PAIN_POINTS.filter((p) =>
-    selectedPainIds.includes(p.id),
-  ).map((p) => p.title);
+  const selectedPainLabels = [
+    ...BUYER_PAINS_THREE.filter((p) => selectedPainIds.includes(p.id)).map(
+      (p) => p.label,
+    ),
+    ...PAIN_POINTS.filter((p) => selectedPainIds.includes(p.id)).map(
+      (p) => p.title,
+    ),
+  ];
 
   const attribution = captureAttribution();
 

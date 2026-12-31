@@ -14,10 +14,14 @@ const NAV_ITEMS: { label: string; route: PageRoute; match?: PageRoute[] }[] = [
   {
     label: 'Soluções',
     route: 'solucoes',
-    match: ['solucoes', 'imobiliarias', 'ecommerce', 'servicos'],
+    match: ['solucoes', 'imobiliarias', 'ecommerce'],
+  },
+  {
+    label: 'Como trabalhamos',
+    route: 'como-trabalhamos',
+    match: ['como-trabalhamos', 'servicos', 'laboratorio'],
   },
   { label: 'Radar', route: 'radar' },
-  { label: 'Laboratório', route: 'laboratorio' },
   { label: 'Sobre', route: 'sobre' },
 ];
 
@@ -90,7 +94,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             }}
             className="hidden shrink-0 cursor-pointer whitespace-nowrap rounded-full bg-gold-500 px-5 py-2 text-sm font-bold text-plum-900 transition-colors duration-150 hover:bg-gold-400 md:inline-flex"
           >
-            Vamos conversar
+            Avaliar minha operação
           </button>
 
           <button
@@ -136,7 +140,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               }}
               className="mt-4 w-full cursor-pointer whitespace-nowrap rounded-full bg-gold-500 px-4 py-3 text-sm font-bold text-plum-900 transition-colors hover:bg-gold-400"
             >
-              Vamos conversar
+              Avaliar minha operação
             </button>
           </nav>
         </div>

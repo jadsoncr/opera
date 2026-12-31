@@ -24,14 +24,15 @@ export function Footer({ onNavigate }: FooterProps) {
               <OperaDigiLogo variant="full" className="h-auto w-60 sm:w-64" />
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted">
-              Marketing que entende pessoas. Dados que orientam decisões.
-              Operações que entregam.
+              Marketing que entende o cliente. Dados que orientam a evolução.
+              Comunicação, relacionamento e inteligência para fortalecer sua
+              reputação e valor por cliente.
             </p>
           </div>
 
           <div className="md:col-span-3">
             <h3 className="text-sm font-semibold text-plum-900">
-              Experiências
+              Navegação
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
               <li>
@@ -43,7 +44,19 @@ export function Footer({ onNavigate }: FooterProps) {
                   }}
                   className="transition-colors hover:text-violet-600"
                 >
-                  Soluções terceirizadas
+                  Soluções
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/como-trabalhamos"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('como-trabalhamos');
+                  }}
+                  className="transition-colors hover:text-violet-600"
+                >
+                  Como trabalhamos
                 </a>
               </li>
               <li>
@@ -67,7 +80,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   }}
                   className="transition-colors hover:text-violet-600"
                 >
-                  Laboratório OPERADigi
+                  Laboratório (ferramentas)
                 </a>
               </li>
               <li>
@@ -79,7 +92,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   }}
                   className="transition-colors hover:text-violet-600"
                 >
-                  Sobre a OPERADigi
+                  Sobre
                 </a>
               </li>
             </ul>
@@ -116,20 +129,8 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/servicos"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('servicos');
-                  }}
-                  className="transition-colors hover:text-violet-600"
-                >
-                  Serviços e escopo
-                </a>
-              </li>
-              <li>
-                <a
                   href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                    'Olá! Vim pelo site da OPERADigi e gostaria de conversar.',
+                    'Olá! Vim pelo site da OPERADigi e gostaria de avaliar minha operação.',
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -147,7 +148,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   }}
                   className="font-semibold text-plum-900 transition-colors hover:text-violet-600"
                 >
-                  Vamos conversar
+                  Avaliar minha operação
                 </a>
               </li>
             </ul>
